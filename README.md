@@ -5,15 +5,20 @@ A personal portfolio website built with a **React + Vite** frontend, beautifully
 ## 📸 Project Preview
 
 <!-- Add your screenshots here. The tags below are placeholders matching the reference structure. -->
-<div align="center">
-  <img width="800" alt="Home Section" src="https://via.placeholder.com/800x450?text=Home+Section" />
-  <br/><br/>
-  <img width="800" alt="Projects Section" src="https://via.placeholder.com/800x450?text=Projects+Section" />
-  <br/><br/>
-  <img width="800" alt="Skills Section" src="https://via.placeholder.com/800x450?text=Skills+Section" />
-  <br/><br/>
-  <img width="800" alt="Contact Section" src="https://via.placeholder.com/800x450?text=Contact+Section" />
-</div>
+<img width="1917" height="907" alt="1st" src="https://github.com/user-attachments/assets/9f21a1df-64d8-4d3f-8b25-ee0d9796035f" />
+
+  ---
+  
+<img width="1917" height="911" alt="2nd" src="https://github.com/user-attachments/assets/549d37a3-8262-4e35-9540-1eae09b28c0b" />
+
+  ---
+  
+<img width="1917" height="911" alt="3rd" src="https://github.com/user-attachments/assets/bc790b8e-2f0b-4fb2-8bd6-cb5f6de04147" />
+
+  ---
+  
+  <img width="1917" height="911" alt="4th" src="https://github.com/user-attachments/assets/7f5d4dc5-0b02-4f55-93e7-5ceaed24e2e6" />
+
 
 ## 📂 Project Structure
 
