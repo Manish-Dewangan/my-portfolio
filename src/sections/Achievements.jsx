@@ -269,7 +269,7 @@ const Achievements = () => {
 
   const achievements = [
     {
-      title: "7 Time College Topper",
+      title: "x10 Time College Topper",
       organizer: "Coding 360",
       date: "2024 - Present",
       icon: "🏆",

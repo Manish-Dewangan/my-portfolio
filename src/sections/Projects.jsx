@@ -130,6 +130,17 @@ const Projects = () => {
     },
     {
       id: 2,
+      title: "EmpTrack",
+      description:
+        "Built a full-stack Employee Management System using the MERN stack with JWT-based authentication.",
+      tech: ["React", "MongoDB", "NodeJs", "ExpressJs", "Tailwind"],
+      category: "fullstack",
+      image: "/project_img/EmpTrack.png",
+      github: "https://github.com/Manish-Dewangan/EmpTrack",
+      live: "https://emp-track-ems.vercel.app/",
+    },
+    {
+      id: 3,
       title: "Media Search",
       description:
         "Developed a React-based media search app with real-time image and video search functionality using API integration and a responsive UI.",
@@ -140,7 +151,7 @@ const Projects = () => {
       live: "https://media-searchh.vercel.app/",
     },
     {
-      id: 3,
+      id: 4,
       title: "CountUp",
       description:
         "Built a simple and responsive calculator using HTML, CSS, and JavaScript with support for basic arithmetic operations and an intuitive UI.",
@@ -150,6 +161,7 @@ const Projects = () => {
       github: "https://github.com/Manish-Dewangan/CountUp_The-Calculator",
       live: "https://count-up-the-calculator.vercel.app/",
     },
+    
   ];
 
   const categories = ["all", "fullstack", "basic", "creative"];
