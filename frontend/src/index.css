@@ -1,0 +1,235 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #070708;
+  --bg-elevated: #0f0f12;
+  --ink: #f2efe9;
+  --ink-muted: #8a8780;
+  --ink-dim: rgba(242, 239, 233, 0.45);
+  --hairline: rgba(242, 239, 233, 0.13);
+  --hairline-strong: rgba(242, 239, 233, 0.28);
+  --accent: #ff4d1c;
+  --accent-warm: #ff8c42;
+  --accent-cyan: #22f2c8;
+  --font-display: "Anton", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-body: "Space Grotesk", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-void);
+    color: var(--ink);
+    font-family: var(--font-body);
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-void);
+    color: var(--ink);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-body);
+  }
+}
+
+/* Typography system */
+.font-hero {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.font-display {
+  font-family: var(--font-body);
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+}
+
+/* Outlined brutalist hollow display numerals */
+.text-stroke-bone {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(242, 239, 233, 0.24);
+}
+
+.text-stroke-accent {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 77, 28, 0.55);
+}
+
+/* Subtle architectural grid overlay */
+.bg-grid-architectural {
+  background-image:
+    linear-gradient(to right, rgba(242, 239, 233, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(242, 239, 233, 0.04) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Subtle analog cinema grain overlay (pure CSS SVG data URI — zero network) */
+.film-grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: 0.042;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E");
+  mix-blend-mode: screen;
+}
+
+/* Preserved Admin Dashboard glass surfaces */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(22, 22, 26, 0.78) 0%,
+    rgba(11, 11, 14, 0.72) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(242, 239, 233, 0.1);
+  box-shadow: 0 24px 64px -24px rgba(0, 0, 0, 0.85);
+}
+
+.glass-panel-hover {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(255, 77, 28, 0.38);
+  box-shadow:
+    0 24px 70px -20px rgba(0, 0, 0, 0.9),
+    0 0 36px -14px rgba(255, 77, 28, 0.22);
+}
+
+/* Hairline border helpers */
+.border-hairline {
+  border-color: var(--hairline);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070708;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #ff4d1c;
+  border-radius: 9999px;
+}
+
+/* Infinite marquees */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 28s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 32s linear infinite;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slow-spin 26s linear infinite;
+}
+
+@keyframes slow-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-slow-spin-reverse {
+  animation: slow-spin-reverse 20s linear infinite;
+}
+
+/* Custom cursor */
+@media (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button,
+  body.has-custom-cursor [data-cursor] {
+    cursor: none;
+  }
+}
+
+/* Dark theme browser autofill fix (prevents bright white flash on Admin login & forms) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #0d0d10 inset !important;
+  -webkit-text-fill-color: #f2efe9 !important;
+  caret-color: #ff4d1c;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none;
+  }
+}
