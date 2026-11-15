@@ -1,85 +1,72 @@
-# 👨‍💻 My Portfolio
+# Manish Dewangan — Interactive 3D Developer Portfolio
 
-A personal portfolio website built with a **React + Vite** frontend, beautifully animated with **Framer Motion**, and styled using **Tailwind CSS**.
+A full-stack creative developer portfolio featuring a custom GLSL liquid-chrome 3D world, GSAP ScrollTrigger choreography, an interactive 3D tech constellation, a live MongoDB-powered project exhibition, and a protected private Admin Dashboard.
 
-## 📸 Project Preview
+## Folder Structure
 
-<!-- Add your screenshots here. The tags below are placeholders matching the reference structure. -->
-<img width="1917" height="907" alt="1st" src="https://github.com/user-attachments/assets/9f21a1df-64d8-4d3f-8b25-ee0d9796035f" />
+```text
+my-portfolio/
+├── frontend/          # React 19 + Vite + Tailwind v4 + Three.js (R3F) + GSAP + Lenis
+│   ├── public/        # Static assets (resume PDF, project images, certificates)
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── data/
+│   │   ├── pages/     # PortfolioPage, AdminLogin, AdminDashboard
+│   │   ├── sections/  # Home, About, Skills, Projects, Education, Certificates, Achievements, Contact, Footer
+│   │   └── services/  # API client
+│   └── .env           # EmailJS public VITE_* keys
+├── backend/           # Node.js + Express 5 + Mongoose 9 (MongoDB) + Cloudinary + JWT
+│   ├── src/
+│   │   ├── config/
+│   │   ├── middleware/ # Auth (HttpOnly JWT + revocation + CSRF), magic-byte upload, errors
+│   │   ├── models/     # Project, Admin
+│   │   ├── routes/     # Public /api/projects & protected /api/admin
+│   │   ├── scripts/    # seed.js (initial admin + project migration)
+│   │   └── utils/
+│   ├── uploads/       # Local upload fallback (ignored by git)
+│   └── .env           # Database, JWT, Admin, and Cloudinary secrets (ignored by git)
+├── package.json       # Convenience root scripts
+├── SECURITY.md        # Security controls & production deployment checklist
+└── README.md
+```
 
-  ---
-  
-<img width="1917" height="911" alt="2nd" src="https://github.com/user-attachments/assets/549d37a3-8262-4e35-9540-1eae09b28c0b" />
+## Quick Start
 
-  ---
-  
-<img width="1917" height="911" alt="3rd" src="https://github.com/user-attachments/assets/bc790b8e-2f0b-4fb2-8bd6-cb5f6de04147" />
+### 1. Environment Variables
+- **Frontend (`frontend/.env`)**:
+  ```env
+  VITE_SERVICE_ID=your_emailjs_service_id
+  VITE_TEMPLATE_ID=your_emailjs_template_id
+  VITE_PUBLIC_KEY=your_emailjs_public_key
+  ```
+- **Backend (`backend/.env`)** — copy from `backend/.env.example` and populate MongoDB, JWT secret, Admin email/password, and optional Cloudinary keys.
 
-  ---
-  
-  <img width="1917" height="911" alt="4th" src="https://github.com/user-attachments/assets/7f5d4dc5-0b02-4f55-93e7-5ceaed24e2e6" />
-
-
-## 📂 Project Structure
-
-- `src/components/` - Reusable UI components.
-- `src/sections/` - Major page sections including:
-  - `Home.jsx`
-  - `About.jsx`
-  - `Skills.jsx`
-  - `Projects.jsx`
-  - `Education.jsx`
-  - `Certificates.jsx`
-  - `Achievements.jsx`
-  - `Contact.jsx`
-- `src/assets/` - Static assets like images and icons.
-
-## ✨ Features
-
-- **Modern UI/UX**: Clean, responsive, and aesthetically pleasing design built with Tailwind CSS.
-- **Smooth Animations**: Interactive elements and page transitions powered by Framer Motion and DotLottie.
-- **Dynamic Routing**: Client-side navigation handled by React Router DOM.
-- **Contact Form Integration**: Fully functional contact form using EmailJS to send messages directly to your inbox.
-- **Comprehensive Sections**: Detailed presentation of skills, education, certificates, achievements, and past projects.
-
-## 🛠 Prerequisites
-
-Ensure you have the following installed and configured before proceeding:
-
-- Node.js 18+ or compatible LTS version
-- npm
-
-## 🚀 Setup
-
-### Frontend Setup
-
-Navigate to the project directory and install dependencies:
-
+### 2. Seed Admin & Projects (MongoDB)
 ```bash
-npm install
+npm run seed
 ```
-
-Create a `.env` file in the root of the project to add your configuration (for example, EmailJS):
-
-```env
-VITE_EMAILJS_SERVICE_ID=your_emailjs_service_id
-VITE_EMAILJS_TEMPLATE_ID=your_emailjs_template_id
-VITE_EMAILJS_PUBLIC_KEY=your_emailjs_public_key
-```
-
-Start the client development server:
-
+To sync a changed `ADMIN_PASSWORD` from `backend/.env` and revoke existing sessions:
 ```bash
-npm run dev
+npm run seed:reset-admin
 ```
 
-Open the local Vite URL shown in the terminal (typically `http://localhost:5173`).
+### 3. Run Locally (Two Terminals)
+```bash
+# Terminal 1 — Backend API (http://localhost:5000)
+npm run start:backend
 
-## 📝 Notes
+# Terminal 2 — Frontend Dev Server (http://localhost:5173)
+npm run dev:frontend
+```
 
-- Ensure you replace the placeholder screenshot URLs in the **Project Preview** section with your actual image links.
-- The EmailJS environment variables are necessary for the `Contact.jsx` form to work. You can get these keys by creating a free account at [EmailJS](https://www.emailjs.com/).
+- Public Portfolio: `http://localhost:5173`
+- Private Admin Console: `http://localhost:5173/admin/login`
+- Backend Health Check: `http://localhost:5000/api/health`
 
-## 📄 License
+## Other Scripts
+- `npm run build` — Builds `frontend/dist`
+- `npm run lint` — Runs ESLint on `frontend/`
+- `npm run install:all` — Installs dependencies for both `frontend/` and `backend/`
 
-This project does not include a license file. Add one if you want to share or publish the code.
+See [SECURITY.md](./SECURITY.md) for security controls and production checklist.
