@@ -46,16 +46,18 @@ app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true, limit: "1mb" }));
 app.use(cookieParser());
 
-// Scope cross-origin CORP strictly to static uploaded images with nosniff
-app.use(
-  "/uploads",
-  (_req, res, next) => {
-    res.set("Cross-Origin-Resource-Policy", "cross-origin");
-    res.set("X-Content-Type-Options", "nosniff");
-    next();
-  },
-  express.static(uploadsDir),
-);
+// Scope cross-origin CORP strictly to static uploaded images with nosniff (local/non-serverless only)
+if (!env.isServerless) {
+  app.use(
+    "/uploads",
+    (_req, res, next) => {
+      res.set("Cross-Origin-Resource-Policy", "cross-origin");
+      res.set("X-Content-Type-Options", "nosniff");
+      next();
+    },
+    express.static(uploadsDir),
+  );
+}
 
 // Minimal health check (no internal storage/provider disclosure)
 app.get("/api/health", (_req, res) => {
@@ -65,10 +67,20 @@ app.get("/api/health", (_req, res) => {
   });
 });
 
+// Lazily establish (and reuse) MongoDB connection for serverless requests
+async function ensureDatabase(_req, _res, next) {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+}
+
 // Public & Admin API routes
-app.use("/api/projects", projectRoutes);
-app.use("/api/settings", settingsRoutes);
-app.use("/api/admin", adminRoutes);
+app.use("/api/projects", ensureDatabase, projectRoutes);
+app.use("/api/settings", ensureDatabase, settingsRoutes);
+app.use("/api/admin", ensureDatabase, adminRoutes);
 
 // 404 handler for unknown API routes
 app.use("/api", (_req, res) => {
@@ -85,7 +97,22 @@ async function start() {
   });
 }
 
-start().catch((err) => {
-  console.error("Failed to start server:", err.message || err);
-  process.exit(1);
-});
+export default app;
+
+if (env.isServerless) {
+  if (!env.jwtSecret || env.jwtSecret.length < 32) {
+    console.error(
+      "CONFIGURATION ERROR: JWT_SECRET must be set in Vercel Environment Variables and be at least 32 characters long.",
+    );
+  }
+  if (!env.mongodbUri) {
+    console.error(
+      "CONFIGURATION ERROR: MONGODB_URI must be set in Vercel Environment Variables.",
+    );
+  }
+} else {
+  start().catch((err) => {
+    console.error("Failed to start server:", err.message || err);
+    process.exit(1);
+  });
+}

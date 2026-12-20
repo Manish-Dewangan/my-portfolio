@@ -83,7 +83,7 @@ async function runSeed() {
   // 1. Seed initial Admin account from env variables (no hardcoded credentials)
   if (!env.adminEmail || !env.adminPassword) {
     console.warn(
-      "Skipping admin seed: ADMIN_EMAIL or ADMIN_PASSWORD not set in server/.env",
+      "Skipping admin seed: ADMIN_EMAIL or ADMIN_PASSWORD not set in backend/.env",
     );
   } else {
     const existingAdmin = await Admin.findOne({ email: env.adminEmail });

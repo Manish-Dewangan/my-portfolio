@@ -9,6 +9,7 @@ dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 
 const nodeEnv = process.env.NODE_ENV || "development";
 const isProd = nodeEnv === "production";
+const isServerless = Boolean(process.env.VERCEL);
 const clientUrl = process.env.CLIENT_URL || "http://localhost:5173";
 
 function parseTrustProxy(raw, prodDefault) {
@@ -23,6 +24,7 @@ export const env = {
   port: Number(process.env.PORT) || 5000,
   nodeEnv,
   isProd,
+  isServerless,
   clientUrl,
   allowedOrigins: clientUrl
     .split(",")
@@ -30,7 +32,8 @@ export const env = {
     .filter(Boolean),
   trustProxy: parseTrustProxy(process.env.TRUST_PROXY, isProd),
   mongodbUri:
-    process.env.MONGODB_URI || "mongodb://127.0.0.1:27017/manish_portfolio",
+    process.env.MONGODB_URI ||
+    (isServerless ? "" : "mongodb://127.0.0.1:27017/manish_portfolio"),
   jwtSecret: process.env.JWT_SECRET || "",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "24h",
   adminName: process.env.ADMIN_NAME || "Manish Dewangan",
@@ -52,7 +55,7 @@ export const isCloudinaryConfigured = Boolean(
 export function validateServerEnv() {
   if (!env.jwtSecret || env.jwtSecret.length < 32) {
     throw new Error(
-      "FATAL: JWT_SECRET must be configured in server/.env and be at least 32 characters long.",
+      "FATAL: JWT_SECRET must be configured in backend/.env (or environment variables) and be at least 32 characters long.",
     );
   }
   if (env.isProd && !env.allowedOrigins.every((o) => o.startsWith("https://"))) {

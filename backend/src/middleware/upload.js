@@ -10,10 +10,6 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 export const uploadsDir = path.resolve(__dirname, "../../uploads");
 
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
-
 if (isCloudinaryConfigured) {
   cloudinary.config({
     cloud_name: env.cloudinary.cloudName,
@@ -118,6 +114,17 @@ export async function persistUploadedImage(file) {
     });
     return { url: result.secure_url, provider: "cloudinary" };
   }
+
+  if (env.isServerless) {
+    const err = new Error(
+      "Cloud image storage is not configured. Set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET.",
+    );
+    err.statusCode = 503;
+    throw err;
+  }
+
+  // Ensure local uploads directory lazily in non-serverless development only
+  await fs.promises.mkdir(uploadsDir, { recursive: true });
 
   // Use server-detected extension, never the user's filename or MIME header
   const filename = `project-${Date.now()}-${crypto.randomBytes(6).toString("hex")}${detected.ext}`;
